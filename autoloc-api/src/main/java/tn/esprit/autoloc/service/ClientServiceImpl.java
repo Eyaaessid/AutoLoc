@@ -4,6 +4,9 @@ import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 import tn.esprit.autoloc.entity.Client;
 import tn.esprit.autoloc.repository.IClientRepository;
+import tn.esprit.autoloc.web.dto.ClientRequestDto;
+import tn.esprit.autoloc.web.dto.ClientResponseDto;
+import tn.esprit.autoloc.web.mapper.ClientMapper;
 
 import tn.esprit.autoloc.exception.ResourceNotFoundException;
 import java.util.List;
@@ -13,6 +16,13 @@ import java.util.List;
 public class ClientServiceImpl implements IClientService {
 
     private final IClientRepository clientRepository;
+    private final ClientMapper clientMapper;
+
+    @Override
+    public ClientResponseDto create(ClientRequestDto dto) {
+        Client client = clientMapper.toEntity(dto);
+        return clientMapper.toResponseDto(clientRepository.save(client));
+    }
 
     @Override
     public Client create(Client entite) {
@@ -26,7 +36,11 @@ public class ClientServiceImpl implements IClientService {
     }
 
     @Override
-    public Client findById(Long id) {
+    public ClientResponseDto findById(Long id) {
+        return clientMapper.toResponseDto(findEntityById(id));
+    }
+
+    private Client findEntityById(Long id) {
         return clientRepository.findById(id)
                 .orElseThrow(() -> new ResourceNotFoundException("Client", id));
     }
@@ -38,7 +52,7 @@ public class ClientServiceImpl implements IClientService {
 
     @Override
     public Client update(Long id, Client entite) {
-        Client existant = findById(id);
+        Client existant = findEntityById(id);
         if (entite.getNom() == null || entite.getNom().isEmpty() || entite.getEmail() == null || entite.getEmail().isEmpty()) {
             throw new IllegalArgumentException("Le nom et l'email du client sont obligatoires");
         }

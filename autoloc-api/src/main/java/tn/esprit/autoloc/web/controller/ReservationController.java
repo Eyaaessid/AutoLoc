@@ -10,6 +10,7 @@ import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.*;
 import tn.esprit.autoloc.entity.Reservation;
 import tn.esprit.autoloc.service.IReservationService;
+import tn.esprit.autoloc.web.dto.ReservationResponseDto;
 
 import java.util.List;
 
@@ -32,15 +33,24 @@ public class ReservationController {
     @GetMapping
     @Operation(summary = "Lister les réservations")
     @ApiResponse(responseCode = "200", description = "Liste des réservations")
-    public List<Reservation> findAll() {
-        return reservationService.findAll();
+    public List<ReservationResponseDto> findAll() {
+        return reservationService.findAllDto();
+    }
+
+    @GetMapping("/client/{idClient}")
+    @Operation(summary = "Lister les réservations d'un client")
+    @ApiResponses({@ApiResponse(responseCode = "200", description = "Réservations du client")})
+    public List<ReservationResponseDto> findByClientId(
+            @Parameter(description = "Identifiant du client") @PathVariable Long idClient) {
+        return reservationService.findByClientId(idClient);
     }
 
     @GetMapping("/{id}")
     @Operation(summary = "Obtenir une réservation par son identifiant")
     @ApiResponses({@ApiResponse(responseCode = "200", description = "Réservation trouvée"),
             @ApiResponse(responseCode = "404", description = "Réservation introuvable")})
-    public Reservation findById(@Parameter(description = "Identifiant de la réservation") @PathVariable Long id) {
+        public tn.esprit.autoloc.entity.Reservation findById(
+            @Parameter(description = "Identifiant de la réservation") @PathVariable Long id) {
         return reservationService.findById(id);
     }
 
@@ -49,8 +59,9 @@ public class ReservationController {
     @ApiResponses({@ApiResponse(responseCode = "200", description = "Réservation modifiée"),
             @ApiResponse(responseCode = "400", description = "Requête invalide"),
             @ApiResponse(responseCode = "404", description = "Réservation introuvable")})
-    public Reservation update(@Parameter(description = "Identifiant de la réservation") @PathVariable Long id,
-                              @RequestBody Reservation reservation) {
+        public tn.esprit.autoloc.entity.Reservation update(
+            @Parameter(description = "Identifiant de la réservation") @PathVariable Long id,
+            @RequestBody tn.esprit.autoloc.entity.Reservation reservation) {
         return reservationService.update(id, reservation);
     }
 

@@ -5,11 +5,14 @@ import io.swagger.v3.oas.annotations.Parameter;
 import io.swagger.v3.oas.annotations.responses.ApiResponse;
 import io.swagger.v3.oas.annotations.responses.ApiResponses;
 import io.swagger.v3.oas.annotations.tags.Tag;
+import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.*;
 import tn.esprit.autoloc.entity.Client;
 import tn.esprit.autoloc.service.IClientService;
+import tn.esprit.autoloc.web.dto.ClientRequestDto;
+import tn.esprit.autoloc.web.dto.ClientResponseDto;
 
 import java.util.List;
 
@@ -25,8 +28,8 @@ public class ClientController {
     @Operation(summary = "Créer un client")
     @ApiResponses({@ApiResponse(responseCode = "201", description = "Client créé"),
             @ApiResponse(responseCode = "400", description = "Requête invalide")})
-    public Client create(@RequestBody Client client) {
-        return clientService.create(client);
+    public ClientResponseDto create(@Valid @RequestBody ClientRequestDto dto) {
+        return clientService.create(dto);
     }
 
     @GetMapping
@@ -40,7 +43,7 @@ public class ClientController {
     @Operation(summary = "Obtenir un client par son identifiant")
     @ApiResponses({@ApiResponse(responseCode = "200", description = "Client trouvé"),
             @ApiResponse(responseCode = "404", description = "Client introuvable")})
-    public Client findById(@Parameter(description = "Identifiant du client") @PathVariable Long id) {
+    public ClientResponseDto findById(@Parameter(description = "Identifiant du client") @PathVariable Long id) {
         return clientService.findById(id);
     }
 
