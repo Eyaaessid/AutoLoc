@@ -29,6 +29,18 @@ public class ReservationServiceImpl implements IReservationService {
     }
 
     @Override
+    @Transactional(readOnly = true)
+    public List<ReservationResponseDto> findByDateDebutAfter(java.time.LocalDate date) {
+        return reservationMapper.toResponseDtos(reservationRepository.findByDateDebutAfter(date));
+    }
+
+    @Override
+    @Transactional(readOnly = true)
+    public List<ReservationResponseDto> findByDateFinBefore(java.time.LocalDate date) {
+        return reservationMapper.toResponseDtos(reservationRepository.findByDateFinBefore(date));
+    }
+
+    @Override
     public Reservation create(Reservation entite) {
         if (entite.getIdReservation() != null) {
             throw new IllegalArgumentException("L'ID doit être null pour une création");

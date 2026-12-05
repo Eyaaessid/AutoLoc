@@ -7,11 +7,13 @@ import io.swagger.v3.oas.annotations.responses.ApiResponses;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
+import org.springframework.format.annotation.DateTimeFormat;
 import org.springframework.web.bind.annotation.*;
 import tn.esprit.autoloc.entity.Maintenance;
 import tn.esprit.autoloc.service.IMaintenanceService;
 
 import java.util.List;
+import java.time.LocalDate;
 
 @RestController
 @RequestMapping("/maintenances")
@@ -34,6 +36,17 @@ public class MaintenanceController {
     @ApiResponse(responseCode = "200", description = "Liste des maintenances")
     public List<Maintenance> findAll() {
         return maintenanceService.findAll();
+    }
+
+    @GetMapping("/fin-entre")
+    @Operation(summary = "Rechercher les maintenances entre deux dates de fin")
+    @ApiResponse(responseCode = "200", description = "Maintenances correspondantes")
+    public List<Maintenance> findByDateFinBetween(
+            @Parameter(description = "Date de début incluse, format ISO yyyy-MM-dd")
+            @RequestParam("debut") @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) LocalDate debut,
+            @Parameter(description = "Date de fin incluse, format ISO yyyy-MM-dd")
+            @RequestParam("fin") @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) LocalDate fin) {
+        return maintenanceService.findByDateFinBetween(debut, fin);
     }
 
     @GetMapping("/{id}")

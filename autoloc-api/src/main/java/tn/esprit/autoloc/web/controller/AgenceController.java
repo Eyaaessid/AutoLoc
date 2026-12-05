@@ -35,6 +35,21 @@ public class AgenceController {
         return agenceService.findAll();
     }
 
+    @GetMapping("/ville/{ville}")
+    @Operation(summary = "Rechercher les agences par ville")
+    @ApiResponse(responseCode = "200", description = "Agences de cette ville")
+    public List<Agence> findByVille(@Parameter(description = "Ville recherchée") @PathVariable String ville) {
+        return agenceService.findByVille(ville);
+    }
+
+    @GetMapping("/search/nom")
+    @Operation(summary = "Rechercher un nom d'agence se terminant par un texte")
+    @ApiResponse(responseCode = "200", description = "Agences correspondantes")
+    public List<Agence> searchNomEndingWith(
+            @Parameter(description = "Suffixe du nom") @RequestParam("fin") String fin) {
+        return agenceService.searchNomEndingWith(fin);
+    }
+
     @GetMapping("/{id}")
     @Operation(summary = "Obtenir une agence par son identifiant")
     @ApiResponses({@ApiResponse(responseCode = "200", description = "Agence trouvée"),

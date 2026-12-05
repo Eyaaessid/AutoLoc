@@ -5,6 +5,8 @@ import java.util.List;
 import java.util.Set;
 
 public interface IAgenceService {
+    List<Agence> findByVille(String ville);
+    List<Agence> searchNomEndingWith(String fin);
     Agence create(Agence entite);
     Agence findById(Long id);
     List<Agence> findAll();

@@ -7,12 +7,14 @@ import io.swagger.v3.oas.annotations.responses.ApiResponses;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
+import org.springframework.format.annotation.DateTimeFormat;
 import org.springframework.web.bind.annotation.*;
 import tn.esprit.autoloc.entity.Reservation;
 import tn.esprit.autoloc.service.IReservationService;
 import tn.esprit.autoloc.web.dto.ReservationResponseDto;
 
 import java.util.List;
+import java.time.LocalDate;
 
 @RestController
 @RequestMapping("/reservations")
@@ -43,6 +45,24 @@ public class ReservationController {
     public List<ReservationResponseDto> findByClientId(
             @Parameter(description = "Identifiant du client") @PathVariable Long idClient) {
         return reservationService.findByClientId(idClient);
+    }
+
+    @GetMapping("/debut-apres")
+    @Operation(summary = "Rechercher les réservations après une date de début")
+    @ApiResponse(responseCode = "200", description = "Réservations correspondantes")
+    public List<ReservationResponseDto> findByDateDebutAfter(
+            @Parameter(description = "Date de début exclusive, format ISO yyyy-MM-dd")
+            @RequestParam("date") @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) LocalDate date) {
+        return reservationService.findByDateDebutAfter(date);
+    }
+
+    @GetMapping("/fin-avant")
+    @Operation(summary = "Rechercher les réservations avant une date de fin")
+    @ApiResponse(responseCode = "200", description = "Réservations correspondantes")
+    public List<ReservationResponseDto> findByDateFinBefore(
+            @Parameter(description = "Date de fin exclusive, format ISO yyyy-MM-dd")
+            @RequestParam("date") @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) LocalDate date) {
+        return reservationService.findByDateFinBefore(date);
     }
 
     @GetMapping("/{id}")

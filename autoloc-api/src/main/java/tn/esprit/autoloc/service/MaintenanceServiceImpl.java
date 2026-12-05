@@ -13,6 +13,11 @@ public class MaintenanceServiceImpl implements IMaintenanceService {
     private final IMaintenanceRepository maintenanceRepository;
 
     @Override
+    public List<Maintenance> findByDateFinBetween(java.time.LocalDate debut, java.time.LocalDate fin) {
+        return maintenanceRepository.findByDateFinBetween(debut, fin);
+    }
+
+    @Override
     public Maintenance create(Maintenance entite) {
         if (entite.getIdMaintenance() != null) {
             throw new IllegalArgumentException("L'ID doit être null pour une création");
