@@ -10,6 +10,7 @@ import tn.esprit.autoloc.web.mapper.ClientMapper;
 
 import tn.esprit.autoloc.exception.ResourceNotFoundException;
 import java.util.List;
+import java.util.Map;
 
 @Service
 @RequiredArgsConstructor
@@ -17,6 +18,17 @@ public class ClientServiceImpl implements IClientService {
 
     private final IClientRepository clientRepository;
     private final ClientMapper clientMapper;
+
+        @Override
+        public List<Map<String, Object>> countReservationsByClient() {
+        return clientRepository.countReservationsByClient().stream()
+            .map(row -> Map.<String, Object>of(
+                "idClient", row[0],
+                "nom", row[1],
+                "prenom", row[2],
+                "nbReservations", row[3]))
+            .toList();
+        }
 
     @Override
     public ClientResponseDto create(ClientRequestDto dto) {

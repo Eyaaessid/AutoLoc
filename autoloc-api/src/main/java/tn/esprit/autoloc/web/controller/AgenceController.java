@@ -11,6 +11,7 @@ import tn.esprit.autoloc.entity.Agence;
 import tn.esprit.autoloc.service.IAgenceService;
 
 import java.util.List;
+import java.util.Map;
 
 @RestController
 @RequestMapping("/agences")
@@ -33,6 +34,13 @@ public class AgenceController {
     @ApiResponse(responseCode = "200", description = "Liste des agences")
     public List<Agence> findAll() {
         return agenceService.findAll();
+    }
+
+    @GetMapping("/vehicules/count")
+    @Operation(summary = "Compter les véhicules par agence via JPQL")
+    @ApiResponse(responseCode = "200", description = "Nombre de véhicules par agence")
+    public List<Map<String, Object>> countVehiculesByAgence() {
+        return agenceService.countVehiculesByAgence();
     }
 
     @GetMapping("/ville/{ville}")

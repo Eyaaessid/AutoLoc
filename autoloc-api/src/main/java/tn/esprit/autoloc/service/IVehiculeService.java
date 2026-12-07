@@ -7,6 +7,7 @@ import java.math.BigDecimal;
 import java.util.Set;
 
 public interface IVehiculeService {
+        List<Vehicule> getVehiculesByAgence(Long idAgence);
     List<Vehicule> findByMarque(String marque);
     List<Vehicule> findByCategorie(CategorieVehicule categorie);
     List<Vehicule> findDisponibles();

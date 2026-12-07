@@ -15,6 +15,7 @@ import tn.esprit.autoloc.web.dto.ClientRequestDto;
 import tn.esprit.autoloc.web.dto.ClientResponseDto;
 
 import java.util.List;
+import java.util.Map;
 
 @RestController
 @RequestMapping("/clients")
@@ -37,6 +38,13 @@ public class ClientController {
     @ApiResponse(responseCode = "200", description = "Liste des clients")
     public List<Client> findAll() {
         return clientService.findAll();
+    }
+
+    @GetMapping("/reservations/count")
+    @Operation(summary = "Compter les réservations par client via JPQL")
+    @ApiResponse(responseCode = "200", description = "Nombre de réservations par client")
+    public List<Map<String, Object>> countReservationsByClient() {
+        return clientService.countReservationsByClient();
     }
 
     @GetMapping("/{id}")

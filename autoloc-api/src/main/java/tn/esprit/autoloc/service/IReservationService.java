@@ -7,6 +7,7 @@ import java.util.List;
 import java.util.Set;
 
 public interface IReservationService {
+        List<ReservationResponseDto> getReservationsByClient(Long idClient);
     List<ReservationResponseDto> findAllDto();
     List<ReservationResponseDto> findByClientId(Long idClient);
     List<ReservationResponseDto> findByDateDebutAfter(LocalDate date);

@@ -6,11 +6,22 @@ import tn.esprit.autoloc.entity.Agence;
 import tn.esprit.autoloc.repository.IAgenceRepository;
 import tn.esprit.autoloc.exception.ResourceNotFoundException;
 import java.util.List;
+import java.util.Map;
 
 @Service
 @RequiredArgsConstructor
 public class AgenceServiceImpl implements IAgenceService {
     private final IAgenceRepository agenceRepository;
+
+    @Override
+    public List<Map<String, Object>> countVehiculesByAgence() {
+        return agenceRepository.countVehiculesByAgence().stream()
+                .map(row -> Map.<String, Object>of(
+                        "idAgence", row[0],
+                        "nomAgence", row[1],
+                        "nbVehicules", row[2]))
+                .toList();
+    }
 
     @Override
     public List<Agence> findByVille(String ville) {

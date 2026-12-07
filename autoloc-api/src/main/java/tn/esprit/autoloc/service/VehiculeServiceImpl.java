@@ -16,6 +16,11 @@ public class VehiculeServiceImpl implements IVehiculeService {
     private final IVehiculeRepository vehiculeRepository;
 
     @Override
+    public List<Vehicule> getVehiculesByAgence(Long idAgence) {
+        return vehiculeRepository.getVehiculesByAgence(idAgence);
+    }
+
+    @Override
     public List<Vehicule> findByMarque(String marque) {
         return vehiculeRepository.findByMarque(marque);
     }

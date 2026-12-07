@@ -46,6 +46,14 @@ public class VehiculeController {
         return vehiculeService.findByMarque(marque);
     }
 
+    @GetMapping("/agence/{idAgence}")
+    @Operation(summary = "Lister les véhicules d'une agence via JPQL")
+    @ApiResponse(responseCode = "200", description = "Véhicules de l'agence")
+    public List<Vehicule> getVehiculesByAgence(
+            @Parameter(description = "Identifiant de l'agence") @PathVariable Long idAgence) {
+        return vehiculeService.getVehiculesByAgence(idAgence);
+    }
+
     @GetMapping("/categorie/{categorie}")
     @Operation(summary = "Rechercher les véhicules par catégorie")
     @ApiResponse(responseCode = "200", description = "Véhicules de cette catégorie")

@@ -18,6 +18,12 @@ public class ReservationServiceImpl implements IReservationService {
 
     @Override
     @Transactional(readOnly = true)
+    public List<ReservationResponseDto> getReservationsByClient(Long idClient) {
+        return reservationMapper.toResponseDtos(reservationRepository.getReservationsByClient(idClient));
+    }
+
+    @Override
+    @Transactional(readOnly = true)
     public List<ReservationResponseDto> findAllDto() {
         return reservationMapper.toResponseDtos(reservationRepository.findAll());
     }

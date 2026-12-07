@@ -47,6 +47,14 @@ public class ReservationController {
         return reservationService.findByClientId(idClient);
     }
 
+    @GetMapping("/jpql/client/{idClient}")
+    @Operation(summary = "Lister les réservations d'un client via JPQL")
+    @ApiResponse(responseCode = "200", description = "Réservations du client")
+    public List<ReservationResponseDto> getReservationsByClient(
+            @Parameter(description = "Identifiant du client") @PathVariable Long idClient) {
+        return reservationService.getReservationsByClient(idClient);
+    }
+
     @GetMapping("/debut-apres")
     @Operation(summary = "Rechercher les réservations après une date de début")
     @ApiResponse(responseCode = "200", description = "Réservations correspondantes")
